@@ -48,7 +48,7 @@ p{margin:0}a{color:var(--acc)}button,select,input{font:inherit}
 </style>
 <header class="nav"><div class="wrap">
   <div class="brand"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></i>Delay Check</div>
-  <nav aria-label="Sections"><a href="#findings">Findings</a><a href="#check">Check a flight</a><a href="#stories">Stories</a><a href="#act">Takeaways</a><a href="https://public.tableau.com/app/profile/danyang.qin/viz/2025USFlightDisruptions-TravelersandAirlines-TeamB05/OverviewDashboard" target="_blank" rel="noopener">Tableau</a></nav>
+  <nav aria-label="Sections"><a href="#findings">Findings</a><a href="#check">Check a flight</a><a href="#stories">Dashboards</a><a href="#act">Takeaways</a><a href="https://public.tableau.com/app/profile/danyang.qin/viz/2025USFlightDisruptions-TravelersandAirlines-TeamB05/OverviewDashboard" target="_blank" rel="noopener">Tableau</a></nav>
 </div></header>
 
 <style>
@@ -223,7 +223,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .cover em{font-style:normal;justify-self:center;margin-top:8px;padding:10px 18px;border-radius:999px;background:var(--b6);color:#fff;font-weight:600;font-size:15px}
 </style>
 <section class="band" id="stories"><div class="wrap">
-  <div class="sh"><h2>Two stories, two audiences</h2><div><p>Our Tableau stories walk through the same data from both sides of the gate. Click through the story points at the top of each one.</p><a class="wbk" href="https://public.tableau.com/app/profile/danyang.qin/viz/2025USFlightDisruptions-TravelersandAirlines-TeamB05/OverviewDashboard" target="_blank" rel="noopener">Open the full Tableau workbook</a></div></div>
+  <div class="sh"><h2>Two dashboards, two audiences</h2><div><p>Our Tableau dashboards look at the same data from both sides of the gate: one page for travelers, one for airlines.</p><a class="wbk" href="https://public.tableau.com/app/profile/danyang.qin/viz/2025USFlightDisruptions-TravelersandAirlines-TeamB05/OverviewDashboard" target="_blank" rel="noopener">Open the full Tableau workbook</a></div></div>
   <div class="sgrid">
     <article class="story card s1">
       <div class="shead"><div><h3>For travelers</h3><span>Choosing when and how to fly</span></div><a class="slink" id="o-travelers" target="_blank" rel="noopener">Open in Tableau Public</a></div>
@@ -286,7 +286,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 {
 /* Paste each Tableau Public share link here. The story embeds where iframes are allowed and always gets an open button. */
 const WB='https://public.tableau.com/app/profile/danyang.qin/viz/2025USFlightDisruptions-TravelersandAirlines-TeamB05/';
-const STORIES={travelers:{url:WB+'TravelerStory',view:'TravelerStory',name:'Traveler Story'},airlines:{url:WB+'AirlineStory',view:'AirlineStory',name:'Airline Story'}};
+const STORIES={travelers:{url:WB+'OverviewDashboard',view:'OverviewDashboard',name:'Travelers dashboard'},airlines:{url:WB+'WeatherDashboard',view:'WeatherDashboard',name:'Airlines dashboard'}};
 /* Set EMBED to true only if this page is hosted outside Claude (for example GitHub Pages); Claude's viewer blocks embedded Tableau. */
 const EMBED=true;
 
@@ -478,7 +478,7 @@ const setSize=(box,w,h)=>{box.dataset.w=w;box.dataset.h=h;const v=box.querySelec
 const iframeFallback=(box,st)=>{const vs=box.querySelector('.vs');vs.innerHTML='';const f=document.createElement('iframe');f.src=VIEWS+st.view+'?:showVizHome=no&:embed=y&:toolbar=no&:tabs=no';f.title=st.name;f.allowFullscreen=true;vs.appendChild(f);fit(box)};
 Object.entries(STORIES).forEach(([k,st])=>{
   const box=$('f-'+k);$('o-'+k).href=st.url;
-  if(!EMBED){box.innerHTML=`<a class="cover" href="${st.url}" target="_blank" rel="noopener">${art}<b>${st.name}</b><span>Interactive Tableau story by Team B05</span><em>Open in Tableau Public</em></a>`;return}
+  if(!EMBED){box.innerHTML=`<a class="cover" href="${st.url}" target="_blank" rel="noopener">${art}<b>${st.name}</b><span>Interactive Tableau dashboard by Team B05</span><em>Open in Tableau Public</em></a>`;return}
   box.innerHTML=`<div class="vload">Loading the ${st.name} from Tableau Public</div><div class="vs"></div>`;
   box.dataset.w=1200;box.dataset.h=900;roV.observe(box);
   const vs=box.querySelector('.vs');
